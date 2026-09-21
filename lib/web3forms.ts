@@ -11,7 +11,7 @@
  * environment first, so a fork or a preview deploy can point somewhere else
  * without editing source.
  */
-const FALLBACK_ACCESS_KEY = '65ef6c2f-efc8-483f-a453-c6c30df4a97b';
+const FALLBACK_ACCESS_KEY = '32b98ce0-4974-4a99-9a47-d3704eb64ab5';
 
 export const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || FALLBACK_ACCESS_KEY;
