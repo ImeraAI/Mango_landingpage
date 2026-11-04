@@ -216,7 +216,7 @@ export function breadcrumbSchema(trail: { name: string; path: string }[]) {
   };
 }
 
-/** A plain page whose value is its prose — /about, /security, /privacy. */
+/** A plain page whose value is its prose — /about, /security, /privacy-policy. */
 export function webPageSchema({
   title,
   description,

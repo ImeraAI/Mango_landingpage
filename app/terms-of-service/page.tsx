@@ -5,7 +5,7 @@ import legal from '@/content/legal.json';
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Terms governing access to and use of the Mango AI receptionist service.',
-  alternates: { canonical: '/terms' },
+  alternates: { canonical: '/terms-of-service' },
 };
 
 export default function Page() {

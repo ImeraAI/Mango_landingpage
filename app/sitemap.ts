@@ -20,8 +20,8 @@ const staticRoutes = [
   '/blog',
   '/integrations',
   '/contact',
-  '/privacy',
-  '/terms',
+  '/privacy-policy',
+  '/terms-of-service',
   '/data-deletion',
 ];
 
@@ -40,8 +40,8 @@ const PRIORITY: Record<string, number> = {
   '/security': 0.6,
   '/careers': 0.5,
   '/status': 0.4,
-  '/privacy': 0.3,
-  '/terms': 0.3,
+  '/privacy-policy': 0.3,
+  '/terms-of-service': 0.3,
   '/data-deletion': 0.3,
 };
 
