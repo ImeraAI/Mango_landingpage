@@ -22,6 +22,7 @@ const staticRoutes = [
   '/contact',
   '/privacy',
   '/terms',
+  '/data-deletion',
 ];
 
 /** Pages that are the reason the site exists rank above the boilerplate. */
@@ -41,6 +42,7 @@ const PRIORITY: Record<string, number> = {
   '/status': 0.4,
   '/privacy': 0.3,
   '/terms': 0.3,
+  '/data-deletion': 0.3,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

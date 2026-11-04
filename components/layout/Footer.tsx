@@ -107,18 +107,24 @@ export function Footer() {
           <p className="text-sm text-slate-500">
             © 2026 Mango AI, Inc. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-sm text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-slate-500">
             <Link
               href="/privacy"
               className="transition-colors hover:text-slate-900"
             >
-              Privacy
+              Privacy Policy
             </Link>
             <Link
               href="/terms"
               className="transition-colors hover:text-slate-900"
             >
-              Terms
+              Terms of Service
+            </Link>
+            <Link
+              href="/data-deletion"
+              className="transition-colors hover:text-slate-900"
+            >
+              Data Deletion
             </Link>
             <Link
               href="/status"

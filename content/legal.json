@@ -1,0 +1,832 @@
+{
+  "privacy": [
+    {
+      "type": "paragraph",
+      "text": "Imeraai (“Imeraai,” “we,” “us,” or “our”) operates the Mango AI receptionist service available at mangoaiusa.com (the “Service”). Mango is an AI-powered receptionist platform built for home service businesses. It answers phone calls, qualifies leads, books jobs, dispatches technicians, drafts invoices, and handles follow-ups on behalf of our business customers."
+    },
+    {
+      "type": "paragraph",
+      "text": "This Privacy Policy explains how we collect, use, store, share, and protect personal information in connection with the Service and our website. We are committed to protecting the privacy of our business customers, their authorized users, and the individuals who interact with the Service (including callers)."
+    },
+    {
+      "type": "heading",
+      "text": "Important distinction:"
+    },
+    {
+      "type": "paragraph",
+      "text": "When we process personal information about callers or end customers on behalf of a business that uses Mango, we act as a service provider / data processor. In those cases, the business customer is the data controller, and we process the data according to their instructions and our agreement with them. If you are a caller or end customer and have questions about how your data is handled, please contact the business you called."
+    },
+    {
+      "type": "paragraph",
+      "text": "We strictly comply with the California Consumer Privacy Act (CCPA) and the California Privacy Rights Act (CPRA), as well as other applicable privacy laws."
+    },
+    {
+      "type": "heading",
+      "text": "1. Information We Collect"
+    },
+    {
+      "type": "paragraph",
+      "text": "We collect personal information in the following ways:"
+    },
+    {
+      "type": "subheading",
+      "text": "A. Information you provide directly to us"
+    },
+    {
+      "type": "paragraph",
+      "text": "Account registration and business details (business name, contact name, email address, phone number, billing information)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Service configuration data (service area, pricing, calendar access, dispatch rules, emergency protocols)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Communications with us (support requests, onboarding information, feedback)"
+    },
+    {
+      "type": "subheading",
+      "text": "B. Information collected through the Service (call-related data)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Call audio recordings"
+    },
+    {
+      "type": "paragraph",
+      "text": "Call transcripts"
+    },
+    {
+      "type": "paragraph",
+      "text": "Caller phone numbers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Caller names and service addresses"
+    },
+    {
+      "type": "paragraph",
+      "text": "Job details (type of service requested, urgency, problem description)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Technician assignment and dispatch information"
+    },
+    {
+      "type": "paragraph",
+      "text": "Invoice and follow-up data generated from calls"
+    },
+    {
+      "type": "subheading",
+      "text": "C. Information collected automatically"
+    },
+    {
+      "type": "paragraph",
+      "text": "Device and browser information"
+    },
+    {
+      "type": "paragraph",
+      "text": "IP address"
+    },
+    {
+      "type": "paragraph",
+      "text": "Log data and usage data from our website and dashboard"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cookies and similar tracking technologies"
+    },
+    {
+      "type": "subheading",
+      "text": "D. Information from integrations"
+    },
+    {
+      "type": "paragraph",
+      "text": "When you connect third-party tools (calendars, ServiceTitan, Housecall Pro, Jobber, or similar platforms), we may receive data necessary to operate the Service (availability, job history, customer records, etc.)."
+    },
+    {
+      "type": "paragraph",
+      "text": "We do not collect sensitive personal information beyond what is reasonably necessary to deliver the Service."
+    },
+    {
+      "type": "heading",
+      "text": "2. How We Use Your Information"
+    },
+    {
+      "type": "paragraph",
+      "text": "We use the information we collect to:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Provide, operate, maintain, and improve the Mango Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "Answer calls, qualify leads, book jobs, dispatch technicians, draft invoices, and send follow-ups"
+    },
+    {
+      "type": "paragraph",
+      "text": "Train and improve our AI models (using de-identified or aggregated data where possible)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Communicate with you about your account, service updates, and support"
+    },
+    {
+      "type": "paragraph",
+      "text": "Process payments and manage billing"
+    },
+    {
+      "type": "paragraph",
+      "text": "Detect, prevent, and address technical issues, fraud, or security threats"
+    },
+    {
+      "type": "paragraph",
+      "text": "Comply with legal obligations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Enforce our Terms of Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "We do not use personal information for advertising or marketing purposes unrelated to the Mango Service."
+    },
+    {
+      "type": "heading",
+      "text": "3. How We Share Your Information"
+    },
+    {
+      "type": "paragraph",
+      "text": "We do not sell personal information."
+    },
+    {
+      "type": "paragraph",
+      "text": "We do not share personal information with third parties for their marketing purposes."
+    },
+    {
+      "type": "paragraph",
+      "text": "We may share information only in these limited circumstances:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Service providers who help us operate the platform (cloud hosting, payment processors, analytics, customer support tools). These providers are contractually required to protect the data and use it only for the services they provide to us."
+    },
+    {
+      "type": "paragraph",
+      "text": "Business customers — Call recordings, transcripts, and job data belong to the business that uses Mango. We process this data on their behalf."
+    },
+    {
+      "type": "paragraph",
+      "text": "Legal requirements — If required by law, subpoena, court order, or to protect the rights, safety, or property of Imeraai, our users, or the public."
+    },
+    {
+      "type": "paragraph",
+      "text": "Business transfers — In connection with a merger, acquisition, or sale of assets (you will be notified if this occurs)."
+    },
+    {
+      "type": "heading",
+      "text": "4. Data Retention"
+    },
+    {
+      "type": "paragraph",
+      "text": "We retain personal information only as long as necessary to provide the Service and fulfill the purposes described in this policy."
+    },
+    {
+      "type": "paragraph",
+      "text": "Call recordings and transcripts are retained for 30 days, after which they are automatically deleted, unless a longer retention period is required by law or requested by the business customer for legitimate business purposes."
+    },
+    {
+      "type": "paragraph",
+      "text": "Account and billing information is retained for as long as your account is active and for a reasonable period afterward to comply with legal, tax, and accounting obligations."
+    },
+    {
+      "type": "paragraph",
+      "text": "You (or the business customer) may request earlier deletion subject to the limitations described in the “Your Privacy Rights” section."
+    },
+    {
+      "type": "heading",
+      "text": "5. Your Privacy Rights (CCPA / CPRA)"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you are a California resident, you have the following rights under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA):"
+    },
+    {
+      "type": "paragraph",
+      "text": "Right to Know — Request that we disclose the categories and specific pieces of personal information we have collected about you, the sources, the purposes, and the categories of third parties with whom we share it."
+    },
+    {
+      "type": "paragraph",
+      "text": "Right to Delete — Request that we delete personal information we have collected from you, subject to certain exceptions."
+    },
+    {
+      "type": "paragraph",
+      "text": "Right to Correct — Request that we correct inaccurate personal information."
+    },
+    {
+      "type": "paragraph",
+      "text": "Right to Opt-Out of Sale or Sharing — We do not sell or share personal information for cross-context behavioral advertising."
+    },
+    {
+      "type": "paragraph",
+      "text": "Right to Limit Use of Sensitive Personal Information — We do not use or disclose sensitive personal information for purposes other than those permitted under CPRA."
+    },
+    {
+      "type": "paragraph",
+      "text": "Right to Non-Discrimination — We will not discriminate against you for exercising any of your privacy rights."
+    },
+    {
+      "type": "heading",
+      "text": "How to exercise your rights"
+    },
+    {
+      "type": "paragraph",
+      "text": "Email us at info@imerai.com with the subject line “Privacy Request – CCPA/CPRA”."
+    },
+    {
+      "type": "paragraph",
+      "text": "We will verify your identity before processing the request and respond within the timeframes required by law (generally 45 days, with a possible 45-day extension when reasonably necessary)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Authorized agents may submit requests on your behalf if they provide proof of authorization."
+    },
+    {
+      "type": "heading",
+      "text": "6. Security"
+    },
+    {
+      "type": "paragraph",
+      "text": "We implement reasonable administrative, technical, and physical security measures to protect personal information against unauthorized access, loss, misuse, or alteration. Call data is encrypted in transit and at rest. However, no method of transmission or storage is 100% secure, and we cannot guarantee absolute security."
+    },
+    {
+      "type": "heading",
+      "text": "7. Children’s Privacy"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Service is not directed to individuals under the age of 16. We do not knowingly collect personal information from children under 16. If we learn that we have collected such information, we will delete it promptly."
+    },
+    {
+      "type": "heading",
+      "text": "8. Cookies and Tracking Technologies"
+    },
+    {
+      "type": "paragraph",
+      "text": "We use cookies and similar technologies on our website and dashboard to operate the Service, remember preferences, and analyze usage. You can control cookies through your browser settings. Disabling certain cookies may affect the functionality of the Service."
+    },
+    {
+      "type": "heading",
+      "text": "9. Changes to This Privacy Policy"
+    },
+    {
+      "type": "paragraph",
+      "text": "We may update this Privacy Policy from time to time. When we do, we will revise the “Last Updated” date at the top of this page. For material changes, we will provide additional notice (for example, by email or a notice on our website). Continued use of the Service after changes become effective constitutes acceptance of the updated policy."
+    },
+    {
+      "type": "heading",
+      "text": "10. Contact Us"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you have any questions about this Privacy Policy or wish to exercise your privacy rights, please contact us:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Imeraai"
+    },
+    {
+      "type": "paragraph",
+      "text": "Email: info@imerai.com"
+    },
+    {
+      "type": "paragraph",
+      "text": "Website: https://mangoaiusa.com"
+    }
+  ],
+  "terms": [
+    {
+      "type": "paragraph",
+      "text": "These Terms of Service (“Terms”) constitute a binding legal agreement between you and Imeraai (“Imeraai,” “we,” “us,” or “our”) regarding your access to and use of the Mango AI receptionist service and the website mangoaiusa.com (collectively, the “Service”)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mango is an AI-powered receptionist platform designed for home service businesses. It answers incoming phone calls, qualifies leads, books jobs, dispatches technicians, drafts invoices, sends follow-ups, and provides related operational tools."
+    },
+    {
+      "type": "paragraph",
+      "text": "By creating an account, accessing the Service, or using Mango in any way, you agree to be bound by these Terms and our Privacy Policy. If you do not agree to these Terms, you may not access or use the Service."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you are accepting these Terms on behalf of a company or other legal entity, you represent and warrant that you have the authority to bind that entity to these Terms. In that case, “you” and “your” refer to that entity."
+    },
+    {
+      "type": "heading",
+      "text": "1. Eligibility and Account Registration"
+    },
+    {
+      "type": "paragraph",
+      "text": "You must be at least 18 years of age (or the age of majority in your jurisdiction) to use the Service. By using the Service, you represent and warrant that you meet this requirement and that your use of the Service complies with all applicable laws."
+    },
+    {
+      "type": "paragraph",
+      "text": "To use the Service, you must register for an account and provide accurate, complete, and current information. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must notify us immediately at info@imerai.com of any unauthorized use of your account or any other security breach."
+    },
+    {
+      "type": "paragraph",
+      "text": "We reserve the right to suspend or terminate your account if we reasonably believe the information you provided is inaccurate or incomplete, or if you violate these Terms."
+    },
+    {
+      "type": "heading",
+      "text": "2. Description of the Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Service enables home service businesses to use an AI receptionist that answers calls, captures job details, books appointments, dispatches technicians, generates invoices, and handles follow-up communications. Features and functionality may be updated, modified, or discontinued from time to time as we improve the platform."
+    },
+    {
+      "type": "heading",
+      "text": "3. Acceptable Use"
+    },
+    {
+      "type": "paragraph",
+      "text": "You agree to use the Service only for lawful purposes and in accordance with these Terms. You may not:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the Service in any way that violates any applicable law or regulation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Attempt to reverse-engineer, decompile, disassemble, or otherwise attempt to discover the source code, AI models, or underlying technology of the Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "Interfere with or disrupt the integrity, security, or performance of the Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "Transmit any viruses, malware, or other harmful code"
+    },
+    {
+      "type": "paragraph",
+      "text": "Impersonate any person or entity or misrepresent your affiliation with any person or entity"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the Service to collect, store, or process personal data of individuals in violation of privacy laws"
+    },
+    {
+      "type": "paragraph",
+      "text": "Resell, sublicense, lease, or commercially exploit the Service without our prior written consent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the Service in any manner that could damage, disable, overburden, or impair our servers or networks"
+    },
+    {
+      "type": "paragraph",
+      "text": "We reserve the right to investigate and take appropriate action, including suspension or termination of your account, if we reasonably believe you have violated these Terms."
+    },
+    {
+      "type": "heading",
+      "text": "4. Subscriptions, Billing, and Cancellation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Certain features of the Service require a paid subscription. Pricing details are available on our website or during the signup process."
+    },
+    {
+      "type": "paragraph",
+      "text": "If a free trial is offered, it is limited in duration. At the end of the trial period, your account may convert to a paid plan unless you cancel before the trial ends."
+    },
+    {
+      "type": "paragraph",
+      "text": "You authorize us to charge the payment method associated with your account for all applicable fees. Fees are non-refundable except as required by applicable law or as expressly stated by us in writing."
+    },
+    {
+      "type": "paragraph",
+      "text": "You may cancel your subscription at any time through your account settings or by contacting us at info@imerai.com. Cancellation will take effect at the end of the current billing period."
+    },
+    {
+      "type": "paragraph",
+      "text": "We may change our pricing with reasonable prior notice. Your continued use of the Service after a price change becomes effective constitutes your acceptance of the new pricing."
+    },
+    {
+      "type": "heading",
+      "text": "5. Call Recordings and Data"
+    },
+    {
+      "type": "paragraph",
+      "text": "By using the Service, you acknowledge and agree that:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Calls handled by Mango may be recorded and transcribed."
+    },
+    {
+      "type": "paragraph",
+      "text": "Call recordings and transcripts are retained for 30 days, unless a longer retention period is required by law or requested by you for legitimate business purposes."
+    },
+    {
+      "type": "paragraph",
+      "text": "You are solely responsible for obtaining any required consents from callers regarding call recording and the processing of their personal information, in accordance with applicable laws (including state call recording laws and privacy regulations such as CCPA/CPRA)."
+    },
+    {
+      "type": "paragraph",
+      "text": "You grant Imeraai a limited license to process the data necessary to provide, maintain, and improve the Service."
+    },
+    {
+      "type": "heading",
+      "text": "6. Intellectual Property"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Service, including all software, AI models, designs, text, graphics, logos, and trademarks, is owned by Imeraai or its licensors and is protected by intellectual property laws."
+    },
+    {
+      "type": "paragraph",
+      "text": "Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to access and use the Service solely for your internal business purposes."
+    },
+    {
+      "type": "paragraph",
+      "text": "You retain ownership of the content and data you submit to the Service (including call content and customer information). By submitting such content, you grant Imeraai a worldwide, royalty-free, non-exclusive license to use, process, store, and display that content as necessary to provide and improve the Service."
+    },
+    {
+      "type": "paragraph",
+      "text": "You may not copy, modify, distribute, sell, or create derivative works based on our intellectual property without our prior written permission."
+    },
+    {
+      "type": "heading",
+      "text": "7. Third-Party Services and Integrations"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Service may integrate with third-party platforms (such as calendars, ServiceTitan, Housecall Pro, Jobber, payment processors, and similar tools). Your use of any third-party services is subject to their own terms and privacy policies. We are not responsible for the availability, accuracy, practices, or content of any third-party services."
+    },
+    {
+      "type": "heading",
+      "text": "8. Disclaimers"
+    },
+    {
+      "type": "paragraph",
+      "text": "THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE,” WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, OR NON-INFRINGEMENT."
+    },
+    {
+      "type": "paragraph",
+      "text": "We do not warrant that:"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Service will be uninterrupted, error-free, or completely secure"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every call will be answered correctly or that every job will be booked accurately"
+    },
+    {
+      "type": "paragraph",
+      "text": "The AI will always interpret caller intent with complete accuracy"
+    },
+    {
+      "type": "paragraph",
+      "text": "You acknowledge that AI systems have inherent limitations and that you remain responsible for reviewing and managing jobs, dispatches, and customer communications as needed for your business."
+    },
+    {
+      "type": "heading",
+      "text": "9. Limitation of Liability"
+    },
+    {
+      "type": "paragraph",
+      "text": "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IMERAAI AND ITS OFFICERS, DIRECTORS, EMPLOYEES, AND AGENTS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS, REVENUE, DATA, GOODWILL, OR BUSINESS OPPORTUNITIES, ARISING OUT OF OR RELATED TO YOUR USE OF (OR INABILITY TO USE) THE SERVICE."
+    },
+    {
+      "type": "paragraph",
+      "text": "OUR TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THESE TERMS OR THE SERVICE SHALL NOT EXCEED THE TOTAL AMOUNT YOU PAID TO US IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM."
+    },
+    {
+      "type": "paragraph",
+      "text": "Some jurisdictions do not allow the exclusion or limitation of certain damages, so some of the above limitations may not apply to you."
+    },
+    {
+      "type": "heading",
+      "text": "10. Indemnification"
+    },
+    {
+      "type": "paragraph",
+      "text": "You agree to indemnify, defend, and hold harmless Imeraai and its officers, directors, employees, and agents from and against any claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys’ fees) arising out of or related to:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your use of the Service"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your violation of these Terms"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your violation of any third-party rights or applicable laws"
+    },
+    {
+      "type": "paragraph",
+      "text": "Any content or data you submit to the Service"
+    },
+    {
+      "type": "heading",
+      "text": "11. Termination"
+    },
+    {
+      "type": "paragraph",
+      "text": "We may suspend or terminate your access to the Service at any time, with or without notice, if you breach these Terms, if required by law, or if we discontinue the Service. Upon termination, your right to use the Service will immediately cease."
+    },
+    {
+      "type": "paragraph",
+      "text": "Provisions that by their nature should survive termination (including ownership, disclaimers, limitations of liability, and indemnification) will survive."
+    },
+    {
+      "type": "heading",
+      "text": "12. Governing Law"
+    },
+    {
+      "type": "paragraph",
+      "text": "These Terms shall be governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law principles."
+    },
+    {
+      "type": "paragraph",
+      "text": "Any dispute arising out of or relating to these Terms or the Service shall be resolved exclusively in the state or federal courts located in the State of California. You consent to the personal jurisdiction of such courts."
+    },
+    {
+      "type": "heading",
+      "text": "13. Changes to These Terms"
+    },
+    {
+      "type": "paragraph",
+      "text": "We may update these Terms from time to time. When we do, we will revise the “Last Updated” date at the top of this page. For material changes, we will provide notice (for example, by email or a prominent notice on the website). Your continued use of the Service after the updated Terms become effective constitutes acceptance of the changes. If you do not agree to the updated Terms, you must stop using the Service."
+    },
+    {
+      "type": "heading",
+      "text": "14. General Provisions"
+    },
+    {
+      "type": "paragraph",
+      "text": "These Terms, together with our Privacy Policy, constitute the entire agreement between you and Imeraai regarding the Service and supersede all prior agreements and understandings."
+    },
+    {
+      "type": "paragraph",
+      "text": "If any provision of these Terms is found to be unenforceable, the remaining provisions will remain in full force and effect."
+    },
+    {
+      "type": "paragraph",
+      "text": "Our failure to enforce any right or provision of these Terms will not constitute a waiver of such right or provision."
+    },
+    {
+      "type": "paragraph",
+      "text": "You may not assign or transfer these Terms without our prior written consent. We may assign these Terms freely."
+    },
+    {
+      "type": "heading",
+      "text": "15. Contact Us"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you have any questions about these Terms, please contact us:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Imeraai"
+    },
+    {
+      "type": "paragraph",
+      "text": "Email: info@imerai.com"
+    },
+    {
+      "type": "paragraph",
+      "text": "Website: https://mangoaiusa.com"
+    }
+  ],
+  "dataDeletion": [
+    {
+      "type": "paragraph",
+      "text": "At Imeraai (the company that owns and operates the Mango AI receptionist service), we respect your privacy and provide a clear process for requesting the deletion of personal data."
+    },
+    {
+      "type": "paragraph",
+      "text": "This page explains how individuals can request the deletion of their personal information in accordance with applicable laws, including the California Consumer Privacy Act (CCPA) and the California Privacy Rights Act (CPRA)."
+    },
+    {
+      "type": "heading",
+      "text": "Who Can Request Data Deletion?"
+    },
+    {
+      "type": "paragraph",
+      "text": "You may request deletion of personal data if you are:"
+    },
+    {
+      "type": "paragraph",
+      "text": "An account holder or authorized representative of a business that uses Mango"
+    },
+    {
+      "type": "paragraph",
+      "text": "An individual whose personal information was collected through a call handled by Mango (for example, a customer who called a home service business using our service)"
+    },
+    {
+      "type": "paragraph",
+      "text": "An authorized agent acting on behalf of either of the above (with proper documentation)"
+    },
+    {
+      "type": "heading",
+      "text": "How to Request Deletion of Your Data"
+    },
+    {
+      "type": "paragraph",
+      "text": "To submit a data deletion request, please follow these steps:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Send an email to info@imerai.com"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the subject line: Data Deletion Request"
+    },
+    {
+      "type": "paragraph",
+      "text": "Include the following information in your email so we can locate and verify the relevant data:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your full name"
+    },
+    {
+      "type": "paragraph",
+      "text": "The phone number associated with the data (especially important for call-related requests)"
+    },
+    {
+      "type": "paragraph",
+      "text": "The email address linked to any Mango account (if applicable)"
+    },
+    {
+      "type": "paragraph",
+      "text": "The name of the business that uses Mango (if you are a customer of one of our business clients)"
+    },
+    {
+      "type": "paragraph",
+      "text": "A clear statement that you are requesting deletion of your personal data"
+    },
+    {
+      "type": "paragraph",
+      "text": "Any additional details that can help us identify the records (such as approximate date of the call or service address)"
+    },
+    {
+      "type": "paragraph",
+      "text": "We may contact you to verify your identity before processing the request. This step is required to protect against unauthorized deletion requests."
+    },
+    {
+      "type": "heading",
+      "text": "Self-Service Deletion Agent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Upon request, we can also assign you access to a separate self-service Agent where you can review and delete your personal data yourself. If you would prefer this option, please mention it clearly in your email request, and we will provide the necessary access instructions after verifying your identity."
+    },
+    {
+      "type": "heading",
+      "text": "What Data Will Be Deleted?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Upon a verified request, we will delete the personal information we hold about you, which may include:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Call recordings"
+    },
+    {
+      "type": "paragraph",
+      "text": "Call transcripts"
+    },
+    {
+      "type": "paragraph",
+      "text": "Caller name, phone number, and service address"
+    },
+    {
+      "type": "paragraph",
+      "text": "Job details linked to the call"
+    },
+    {
+      "type": "paragraph",
+      "text": "Account-related personal information (if you have a Mango account)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Other personal data collected in connection with the Service"
+    },
+    {
+      "type": "heading",
+      "text": "Timeframe for Deletion"
+    },
+    {
+      "type": "paragraph",
+      "text": "We will acknowledge your request within a reasonable time."
+    },
+    {
+      "type": "paragraph",
+      "text": "Verified deletion requests are typically completed within 30 days."
+    },
+    {
+      "type": "paragraph",
+      "text": "In some cases, we may need additional time (up to an extra 45 days where permitted by law). If an extension is needed, we will notify you."
+    },
+    {
+      "type": "heading",
+      "text": "Exceptions – When We May Retain Certain Data"
+    },
+    {
+      "type": "paragraph",
+      "text": "We may retain some information when required or permitted by law, including:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Data we must keep for legal, tax, accounting, or regulatory compliance"
+    },
+    {
+      "type": "paragraph",
+      "text": "Data needed to detect or prevent fraud, security incidents, or illegal activity"
+    },
+    {
+      "type": "paragraph",
+      "text": "Data that is necessary to complete a transaction or provide a service you requested"
+    },
+    {
+      "type": "paragraph",
+      "text": "Anonymized or aggregated data that can no longer identify you"
+    },
+    {
+      "type": "paragraph",
+      "text": "Data that the business customer (the company using Mango) is required to retain under their own legal obligations"
+    },
+    {
+      "type": "paragraph",
+      "text": "In these cases, we will limit further use of the retained data to the specific purpose that requires retention."
+    },
+    {
+      "type": "heading",
+      "text": "Confirmation of Deletion"
+    },
+    {
+      "type": "paragraph",
+      "text": "After we complete the deletion (or determine that an exception applies), we will send a confirmation email to the address you used to submit the request."
+    },
+    {
+      "type": "heading",
+      "text": "Additional Rights Under CCPA / CPRA"
+    },
+    {
+      "type": "paragraph",
+      "text": "In addition to deletion, California residents have the right to:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Know what personal information we collect about them"
+    },
+    {
+      "type": "paragraph",
+      "text": "Request correction of inaccurate personal information"
+    },
+    {
+      "type": "paragraph",
+      "text": "Opt out of the sale or sharing of personal information (note: we do not sell personal information)"
+    },
+    {
+      "type": "paragraph",
+      "text": "You can exercise any of these rights by emailing info@imerai.com with the appropriate request."
+    },
+    {
+      "type": "heading",
+      "text": "Contact Us"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you have questions about this process or need assistance with a data deletion request, please contact us:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Imeraai"
+    },
+    {
+      "type": "paragraph",
+      "text": "Email: info@imerai.com"
+    },
+    {
+      "type": "paragraph",
+      "text": "Website: https://mangoaiusa.com"
+    },
+    {
+      "type": "paragraph",
+      "text": "We are committed to handling all data deletion requests promptly, fairly, and in full compliance with applicable privacy laws."
+    }
+  ]
+}
