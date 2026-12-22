@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Play, Wrench, TrendingUp, FileText, Clock } from 'lucide-react';
+import { ArrowRight, Wrench, TrendingUp, FileText, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GridBackground } from '@/components/primitives/GridBackground';
 import { TrustStrip } from '@/components/primitives/TrustStrip';
@@ -70,31 +70,24 @@ export function Hero() {
 
       <div className="container flex flex-col items-center pb-16 text-center lg:pb-0">
         <motion.a
-          href="#platform"
+          href="/solutions"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 py-1 pl-1 pr-3 text-sm shadow-xs backdrop-blur transition-colors hover:border-brand-200"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3.5 text-sm shadow-xs backdrop-blur transition-colors hover:border-brand-200"
         >
-          <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-xs font-semibold text-white">
-            New
-          </span>
-          <span className="font-medium text-slate-600">
-            After-hours intake
-            <span className="hidden sm:inline">, fully automated</span>
-          </span>
-          <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+          <TrendingUp className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+          <span className="font-medium text-slate-700">Growth and operations for home services</span>
         </motion.a>
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: EASE, delay: 0.05 }}
-          className="mt-5 max-w-4xl font-display text-[2.5rem] sm:mt-7 font-semibold leading-[1.05] tracking-tightest text-slate-900 sm:text-6xl md:text-[4.25rem]"
+          className="mt-5 max-w-5xl text-balance font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tightest text-slate-900 sm:mt-7 sm:text-6xl md:text-[4.25rem]"
         >
-          Never miss another
-          <br className="hidden sm:block" /> service call.{' '}
-          <span className="text-gradient-brand">Ever.</span>
+          Get more of the right jobs.{' '}
+          <span className="text-gradient-brand lg:block">Run them from one platform.</span>
         </motion.h1>
 
         <motion.p
@@ -103,15 +96,7 @@ export function Hero() {
           transition={{ duration: 0.75, ease: EASE, delay: 0.12 }}
           className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:mt-6 sm:text-xl"
         >
-          {/* Mobile gets the one-line version; the full pitch reads as a wall
-              of text on a phone. */}
-          Mango is the AI receptionist for home service teams. It answers every
-          call
-          <span className="hidden sm:inline">
-            , qualifies the lead, dispatches a tech, books the job, drafts the
-            invoice
-          </span>{' '}
-          and follows up, 24/7, in your company&apos;s voice.
+          Attract local customers, answer calls with AI, and book jobs. Manage dispatch and follow-up whether you run your own crew or coordinate a network of providers.
         </motion.p>
 
         <motion.div
@@ -122,15 +107,15 @@ export function Hero() {
         >
           <Button variant="brand" size="lg" asChild>
             <Link href="/demo">
-              Start free trial
-              <ArrowRight className="h-4 w-4" />
+              Book a demo
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
           <Button variant="outline" size="lg" asChild>
-            <a href="#how-it-works">
-              <Play className="h-4 w-4 text-brand-600" />
-              See how a call flows
-            </a>
+            <Link href="/solutions">
+              Explore your options
+              <ArrowRight className="h-4 w-4 text-brand-600" aria-hidden="true" />
+            </Link>
           </Button>
         </motion.div>
 

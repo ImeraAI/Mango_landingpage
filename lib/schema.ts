@@ -18,7 +18,7 @@
  * which is the line that separates structured data from spam.
  */
 import { SITE_URL, SITE_NAME, LEGAL_NAME, absoluteUrl } from '@/lib/site';
-import { FAQS } from '@/content/faq';
+import { FAQS, type Faq } from '@/content/faq';
 import { PLANS } from '@/content/pricing';
 import { CONTACT } from '@/content/contact';
 import type { BlogPostMeta } from '@/content/blog';
@@ -187,15 +187,12 @@ export function softwareApplicationSchema() {
  * Built from the same array the accordion renders, so every marked-up answer
  * is visible on the page — the condition Google actually enforces.
  */
-export function faqSchema(path = '/') {
+export function faqSchema(path = '/', faqs: readonly Faq[] = FAQS) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    // The same accordion is rendered on the homepage and on /pricing, so the
-    // node is keyed by the page it appears on — two FAQPage entities sharing
-    // one @id would be a contradiction, not a duplicate.
     '@id': `${absoluteUrl(path)}#faq`,
-    mainEntity: FAQS.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.q,
       acceptedAnswer: { '@type': 'Answer', text: faq.a },

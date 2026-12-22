@@ -14,6 +14,8 @@ import {
   Loader2,
   AlertCircle,
   ArrowLeft,
+  MapPin,
+  TrendingUp,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -23,6 +25,7 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Waveform } from '@/components/mockups/Waveform';
 import { BOTCHECK_FIELD, submitToWeb3Forms } from '@/lib/web3forms';
+import { GROWTH_ASSESSMENT } from '@/content/growth';
 
 const EXPECT = [
   {
@@ -39,6 +42,19 @@ const EXPECT = [
     icon: CalendarCheck,
     title: 'A 20-minute walkthrough',
     description: 'No slides, no pressure. See exactly how it fits your operation before you decide.',
+  },
+];
+
+const GROWTH_EXPECT = [
+  {
+    icon: MapPin,
+    title: 'Define where you want to grow',
+    description: 'Tell us which ZIP codes you serve and the jobs you want to book more often.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Find a package that fits',
+    description: 'Discuss local search, paid campaigns, and a starting ad budget.',
   },
 ];
 
@@ -75,7 +91,8 @@ const EMPTY: Fields = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function DemoBooking() {
+export function DemoBooking({ variant = 'demo' }: { variant?: 'demo' | 'growth' }) {
+  const isGrowth = variant === 'growth';
   const [fields, setFields] = React.useState<Fields>(EMPTY);
   const [errors, setErrors] = React.useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = React.useState<'idle' | 'submitting' | 'success'>(
@@ -130,8 +147,8 @@ export function DemoBooking() {
     setSubmitError(null);
 
     const result = await submitToWeb3Forms({
-      subject: `Demo request — ${fields.company.trim()} (${fields.trade})`,
-      fromName: 'Mango demo form',
+      subject: `${isGrowth ? 'Growth assessment request' : 'Demo request'} — ${fields.company.trim()} (${fields.trade})`,
+      fromName: isGrowth ? 'Mango growth assessment form' : 'Mango demo form',
       botcheck,
       startedAt: startedAt.current,
       fields: {
@@ -143,7 +160,7 @@ export function DemoBooking() {
         team_size: fields.teamSize,
         monthly_call_volume: fields.volume,
         goal: fields.goal,
-        source: 'mangoaiusa.com/demo',
+        source: `mangoaiusa.com${isGrowth ? GROWTH_ASSESSMENT : '/demo'}`,
       },
     });
 
@@ -180,21 +197,25 @@ export function DemoBooking() {
             supporting sentences and the testimonial return at sm.
           */}
           <div>
-            <span className="eyebrow">Book a demo</span>
+            <span className="eyebrow">{isGrowth ? 'Growth Engine' : 'Book a demo'}</span>
             <h1 className="mt-3 max-w-lg font-display text-[1.75rem] font-semibold leading-[1.12] tracking-tight text-slate-900 sm:mt-5 sm:text-5xl sm:leading-[1.08]">
-              See Mango answer your calls, live.
+              {isGrowth ? 'Request a growth assessment' : 'See Mango answer your calls, live.'}
             </h1>
             <p className="mt-3 max-w-lg leading-relaxed text-slate-600 sm:mt-5 sm:text-lg">
-              A 20-minute walkthrough with a real call for your trade.
+              {isGrowth
+                ? 'Tell us about your trade, where you work, and the jobs you want more of.'
+                : 'A 20-minute walkthrough with a real call for your trade.'}
+              {!isGrowth && (
               <span className="hidden sm:inline">
                 {' '}
                 Answered, qualified, booked, dispatched, and invoiced. No
                 slides, no commitment.
               </span>
+              )}
             </p>
 
             <div className="mt-6 space-y-3 sm:mt-10 sm:space-y-5">
-              {EXPECT.map((item) => (
+              {(isGrowth ? GROWTH_EXPECT : EXPECT).map((item) => (
                 <div key={item.title} className="flex items-center gap-3 sm:items-start sm:gap-4">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-100 sm:h-11 sm:w-11 sm:rounded-2xl">
                     <item.icon className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -211,7 +232,7 @@ export function DemoBooking() {
               ))}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 sm:mt-10 sm:p-5">
+            {!isGrowth && <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3.5 sm:mt-10 sm:p-5">
               <div className="flex items-center gap-1 text-amber-400">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-3.5 w-3.5 fill-amber-400 sm:h-4 sm:w-4" />
@@ -227,7 +248,7 @@ export function DemoBooking() {
               <p className="mt-2 hidden text-sm font-medium text-slate-500 sm:block">
                 David Chen, Owner, AquaPlumb Services
               </p>
-            </div>
+            </div>}
           </div>
 
           {/* Form / success column */}
@@ -257,12 +278,14 @@ export function DemoBooking() {
                       <span className="font-medium text-slate-900">
                         {fields.email}
                       </span>{' '}
-                      within one business day to schedule your live demo.
+                      {isGrowth
+                        ? 'to follow up on your growth assessment request.'
+                        : 'within one business day to schedule your live demo.'}
                     </p>
-                    <div className="mt-6 flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-sm font-medium text-brand-700">
+                    {!isGrowth && <div className="mt-6 flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-sm font-medium text-brand-700">
                       <Waveform tone="brand" bars={10} className="h-4" />
                       Meanwhile, Mango never stops answering.
-                    </div>
+                    </div>}
                     <Button variant="outline" className="mt-8" asChild>
                       <Link href="/">
                         <ArrowLeft className="h-4 w-4" />
@@ -283,8 +306,9 @@ export function DemoBooking() {
                       Tell us about your business
                     </h2>
                     <p className="mt-1 text-sm text-slate-500">
-                      We’ll tailor the demo to your trade
-                      <span className="hidden sm:inline"> and call volume</span>.
+                      {isGrowth
+                        ? 'We’ll use this to prepare for your growth assessment.'
+                        : <>We’ll tailor the demo to your trade<span className="hidden sm:inline"> and call volume</span>.</>}
                     </p>
 
                     {/*
@@ -355,16 +379,12 @@ export function DemoBooking() {
                         </Select>
                       </Field>
 
-                      {/*
-                        `display: contents` so these still lay themselves out
-                        as direct grid children when shown — a plain wrapper
-                        div would collapse all four into one grid cell.
-                      */}
                       <div
                         className={cn(
-                          showOptional ? 'contents' : 'hidden sm:contents'
+                          isGrowth || showOptional ? 'contents' : 'hidden sm:contents'
                         )}
                       >
+                        {!isGrowth && <>
                         <Field label="Phone" error={errors.phone}>
                           <Input
                             type="tel"
@@ -400,21 +420,23 @@ export function DemoBooking() {
                             ))}
                           </Select>
                         </Field>
-
+                        </>}
                         <Field
-                          label="What would you like to solve?"
+                          label={isGrowth ? 'Which jobs and areas do you want to target?' : 'What would you like to solve?'}
                           className="sm:col-span-2"
                         >
                           <Textarea
                             value={fields.goal}
                             onChange={set('goal')}
-                            placeholder="e.g. We miss too many after-hours emergency calls on weekends."
+                            placeholder={isGrowth
+                              ? 'e.g. More water heater replacements in and around Raleigh.'
+                              : 'e.g. We miss too many after-hours emergency calls on weekends.'}
                           />
                         </Field>
                       </div>
                     </div>
 
-                    {showOptional ? null : (
+                    {isGrowth || showOptional ? null : (
                       <button
                         type="button"
                         onClick={() => setShowOptional(true)}
@@ -444,11 +466,11 @@ export function DemoBooking() {
                       {status === 'submitting' ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          Booking your demo…
+                          {isGrowth ? 'Sending your request…' : 'Booking your demo…'}
                         </>
                       ) : (
                         <>
-                          Book my demo
+                          {isGrowth ? 'Request my assessment' : 'Book my demo'}
                           <ArrowRight className="h-4 w-4" />
                         </>
                       )}
@@ -480,17 +502,23 @@ function Field({
   required?: boolean;
   error?: string;
   className?: string;
-  children: React.ReactNode;
+  children: React.ReactElement<React.HTMLAttributes<HTMLElement>>;
 }) {
+  const id = React.useId();
+  const errorId = `${id}-error`;
   return (
     <div className={className}>
       <div className="mb-1.5 flex items-center gap-1">
-        <Label>{label}</Label>
-        {required ? <span className="text-brand-600">*</span> : null}
+        <Label htmlFor={id}>{label}</Label>
+        {required ? <span className="text-brand-600" aria-hidden="true">*</span> : null}
       </div>
-      {children}
+      {React.cloneElement(children, {
+        id,
+        'aria-required': required,
+        'aria-describedby': error ? errorId : undefined,
+      })}
       {error ? (
-        <p className="mt-1.5 text-xs font-medium text-red-500">{error}</p>
+        <p id={errorId} className="mt-1.5 text-xs font-medium text-red-700">{error}</p>
       ) : null}
     </div>
   );

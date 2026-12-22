@@ -9,6 +9,7 @@ const siteUrl = SITE_URL;
 const staticRoutes = [
   '',
   '/platform',
+  '/solutions',
   '/how-it-works',
   '/industries',
   '/pricing',
@@ -29,6 +30,7 @@ const staticRoutes = [
 const PRIORITY: Record<string, number> = {
   '': 1,
   '/platform': 0.9,
+  '/solutions': 0.9,
   '/pricing': 0.9,
   '/how-it-works': 0.9,
   '/industries': 0.8,

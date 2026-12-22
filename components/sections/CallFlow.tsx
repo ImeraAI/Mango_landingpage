@@ -113,10 +113,10 @@ export function CallFlow() {
           title="What happens when a customer calls you."
           description={
             <>
-              One late-night emergency, from the first ring to a five-star
-              review. You don’t have to do any of it —{' '}
+              Follow one late-night service call from AI intake to booking, dispatch,
+              and customer follow-up.{' '}
               <Link href="/how-it-works" className="font-medium text-brand-700 underline decoration-brand-200 underline-offset-4 transition-colors hover:decoration-brand-500">
-                the full walkthrough is here
+                See the full walkthrough
               </Link>
               .
             </>

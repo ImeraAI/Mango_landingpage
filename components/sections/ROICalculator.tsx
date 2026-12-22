@@ -39,7 +39,7 @@ export function ROICalculator() {
             align="left"
             eyebrow="Check your numbers"
             title="What are you paying to answer the phone?"
-            description={`Move the sliders to match your business. Costs are modelled on the ${ROI_PLAN.name} plan: $${MANGO_BASE} a month plus $${PER_CALL.toFixed(2)} a call.`}
+            description={`Move the sliders to match your business. The estimate uses month-to-month ${ROI_PLAN.name} pricing at $${MANGO_BASE} a month plus $${PER_CALL.toFixed(2)} a call.`}
           />
 
           <div className="mt-10 space-y-8">

@@ -2,276 +2,302 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Check, ArrowRight, Sparkles } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Check, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Section } from '@/components/primitives/Section';
-import { SectionHeading } from '@/components/primitives/SectionHeading';
 import { Button } from '@/components/ui/button';
-// Plan facts live in content/pricing.ts so the pricing table, the ROI
-// calculator and the Offer nodes in JSON-LD all quote the same numbers.
-import { PLANS, SPEC_ROWS, NOT_INCLUDED, type Plan } from '@/content/pricing';
+import { NOT_INCLUDED, PLANS, SPEC_ROWS } from '@/content/pricing';
 
-export function Pricing() {
-  const [annual, setAnnual] = React.useState(true);
+const dollars = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+
+type PlanDetail = {
+  label: string;
+  value: string | number;
+  muted?: boolean;
+};
+
+export type PricingCardPlan = {
+  name: string;
+  tagline: string;
+  short?: string;
+  monthly: number | null;
+  annual?: number | null;
+  note?: string;
+  featured?: boolean;
+  cta: string;
+  href: string;
+  features: readonly string[];
+  details?: readonly PlanDetail[];
+};
+
+const receptionistPlans = PLANS.map((plan) => ({
+  ...plan,
+  href: '/demo',
+  details: SPEC_ROWS.map(({ key, label }) => ({
+    label,
+    value: plan.specs[key],
+    muted: plan.specs[key] === NOT_INCLUDED,
+  })),
+}));
+
+export function ReceptionistPricing() {
+  return <PricingCards plans={receptionistPlans} annualBilling />;
+}
+
+function BillingPeriod({
+  annual,
+  onChange,
+}: {
+  annual: boolean;
+  onChange: (annual: boolean) => void;
+}) {
+  return (
+    <div className="mt-5 flex">
+      <div
+        role="group"
+        aria-label="Billing period"
+        className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white p-1 shadow-xs"
+      >
+        {[false, true].map((isAnnual) => (
+          <button
+            key={String(isAnnual)}
+            type="button"
+            aria-pressed={annual === isAnnual}
+            onClick={() => onChange(isAnnual)}
+            className={cn(
+              'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50',
+              annual === isAnnual
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            )}
+          >
+            {isAnnual ? 'Annual' : 'Monthly'}
+            {isAnnual && (
+              <span className={cn(
+                'rounded-full px-2 py-0.5 text-xs font-semibold transition-colors',
+                annual ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-700'
+              )}>
+                Save 20%
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PlanPrice({ price, className }: { price: number | null; className: string }) {
+  return (
+    <>
+      <span className={cn('font-display font-semibold tracking-tight text-slate-900 tabular-nums', className)}>
+        {price === null ? 'Custom' : dollars.format(price)}
+      </span>
+      {price !== null && <span className="text-sm text-slate-500">/mo</span>}
+    </>
+  );
+}
+
+function PlanDetails({ details }: { details: readonly PlanDetail[] }) {
+  return details.map(({ label, value, muted }) => (
+    <div key={label} className="flex items-baseline justify-between gap-2 border-b border-slate-200 py-3">
+      <dt className="text-sm text-slate-500">{label}</dt>
+      <dd className={cn('text-right text-sm font-semibold', muted ? 'text-slate-300' : 'text-slate-900')}>
+        {typeof value === 'number' ? dollars.format(value) : value}
+      </dd>
+    </div>
+  ));
+}
+
+function PlanFeatures({ features }: { features: readonly string[] }) {
+  return (
+    <ul className="mt-7 space-y-3">
+      {features.map((feature) => (
+        <li key={feature} className="flex items-start gap-3 text-sm">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+            <Check className="h-3 w-3" aria-hidden="true" />
+          </span>
+          <span className="text-slate-600">{feature}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PlanAction({ plan, selected }: { plan: PricingCardPlan; selected: boolean }) {
+  return (
+    <Button
+      variant={selected ? 'brand' : 'outline'}
+      className="mt-6 h-auto min-h-11 w-full whitespace-normal py-2"
+      asChild
+    >
+      <Link href={plan.href} aria-label={`${plan.cta} for ${plan.name}`} onClick={(event) => event.stopPropagation()}>
+        {plan.cta}
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
+    </Button>
+  );
+}
+
+export function PricingCards({
+  plans,
+  annualBilling = false,
+}: {
+  plans: readonly PricingCardPlan[];
+  annualBilling?: boolean;
+}) {
+  const [annual, setAnnual] = React.useState(annualBilling);
   const [selected, setSelected] = React.useState(
-    PLANS.find((p) => p.featured)?.name ?? PLANS[0].name
+    plans.find((plan) => plan.featured)?.name ?? plans[0].name
   );
   const cardRefs = React.useRef<Record<string, HTMLDivElement | null>>({});
   const tileRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
-  const selectedPlan = PLANS.find((p) => p.name === selected) ?? PLANS[0];
+  const reducedMotion = useReducedMotion();
+  const selectedPlan = plans.find((plan) => plan.name === selected) ?? plans[0];
+  const hasFeaturedPlan = plans.some((plan) => plan.featured);
+  const fourPlans = plans.length === 4;
 
-  /**
-   * Roving focus across the plan cards, as a radio group expects. Both the
-   * mobile tiles and the desktop cards are wired to this; the off-breakpoint
-   * group is `display:none`, which is not focusable, so calling focus on both
-   * lands on whichever one the visitor can actually see.
-   */
-  function handleCardKeys(e: React.KeyboardEvent, index: number) {
-    if (e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault();
-      setSelected(PLANS[index].name);
-      return;
-    }
+  function planPrice(plan: PricingCardPlan) {
+    return annual ? plan.annual ?? plan.monthly : plan.monthly;
+  }
 
-    const forward = e.key === 'ArrowRight' || e.key === 'ArrowDown';
-    const back = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
-    if (!forward && !back) return;
+  function selectionProps(plan: PricingCardPlan, index: number) {
+    const isSelected = plan.name === selected;
+    return {
+      role: 'radio',
+      'aria-checked': isSelected,
+      'aria-label': `${plan.name} plan`,
+      tabIndex: isSelected ? 0 : -1,
+      onClick: () => setSelected(plan.name),
+      onKeyDown(event: React.KeyboardEvent) {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          setSelected(plan.name);
+          return;
+        }
 
-    e.preventDefault();
-    const next =
-      (index + (forward ? 1 : -1) + PLANS.length) % PLANS.length;
-    setSelected(PLANS[next].name);
-    tileRefs.current[PLANS[next].name]?.focus();
-    cardRefs.current[PLANS[next].name]?.focus();
+        const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+        const back = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+        if (!forward && !back) return;
+
+        event.preventDefault();
+        const next = plans[(index + (forward ? 1 : -1) + plans.length) % plans.length].name;
+        setSelected(next);
+        tileRefs.current[next]?.focus();
+        cardRefs.current[next]?.focus();
+      },
+    };
   }
 
   return (
-    <Section id="pricing" tone="muted">
-      <SectionHeading
-        eyebrow="Pricing"
-        title="Pricing that pays for itself the first weekend."
-        description="One missed emergency call can cost more than a month of Mango. Start free, and only scale up when the jobs start rolling in."
-      />
+    <>
+      {annualBilling && <BillingPeriod annual={annual} onChange={setAnnual} />}
 
-      {/*
-        Segmented control rather than a sliding switch. The switch sat in a
-        flex row without `shrink-0`, so the track compressed while the
-        absolutely-positioned knob stayed pinned at `translate-x-6` and
-        spilled out over the "Annual" label. Two buttons in a padded pill
-        size to their own content and cannot come apart.
-      */}
-      <div className="mt-10 flex justify-center">
-        <div
-          role="radiogroup"
-          aria-label="Billing period"
-          className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white p-1 shadow-xs"
-        >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={!annual}
-            onClick={() => setAnnual(false)}
-            className={cn(
-              'rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50',
-              !annual
-                ? 'bg-slate-900 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            )}
-          >
-            Monthly
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={annual}
-            onClick={() => setAnnual(true)}
-            className={cn(
-              'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50',
-              annual
-                ? 'bg-slate-900 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            )}
-          >
-            Annual
-            <span
-              className={cn(
-                'rounded-full px-2 py-0.5 text-xs font-semibold transition-colors',
-                annual ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-700'
-              )}
-            >
-              Save 20%
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/*
-        Phones get a tile row plus one plan's spec sheet, rather than three
-        full cards stacked head to tail. Stacked cards force you to scroll a
-        screen and a half between "Pro" and "Enterprise" and remember what
-        the last one said; picking a tile swaps the table in place, so any
-        two plans are one tap and zero scrolling apart.
-      */}
-      <div className="mt-10 lg:hidden">
+      <div className={cn('lg:hidden', hasFeaturedPlan ? 'mt-10' : 'mt-6')}>
         <div
           role="radiogroup"
           aria-label="Choose a plan"
-          className="flex items-end gap-2"
+          className={cn('gap-2', fourPlans ? 'grid grid-cols-2' : 'flex items-end')}
         >
-          {PLANS.map((plan, i) => {
-            const isSelected = selected === plan.name;
+          {plans.map((plan, index) => {
+            const isSelected = plan.name === selected;
             return (
               <button
                 key={plan.name}
                 type="button"
-                role="radio"
-                aria-checked={isSelected}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => setSelected(plan.name)}
-                onKeyDown={(e) => handleCardKeys(e, i)}
-                ref={(el) => {
-                  tileRefs.current[plan.name] = el;
-                }}
+                {...selectionProps(plan, index)}
+                ref={(element) => { tileRefs.current[plan.name] = element; }}
                 className="min-w-0 flex-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2"
               >
-                {/* the badge caps the tile, so the row bottom-aligns */}
+                {plan.featured && (
+                  <span className="block rounded-t-xl bg-brand-600 px-1 py-1 text-[0.65rem] font-semibold text-white">
+                    Most popular
+                  </span>
+                )}
                 <span
                   className={cn(
-                    'block rounded-t-xl px-1 py-1 text-[0.65rem] font-semibold text-white',
-                    plan.featured ? 'bg-brand-600' : 'invisible'
-                  )}
-                >
-                  Most popular
-                </span>
-                <span
-                  className={cn(
-                    'relative flex h-[4.5rem] flex-col justify-center gap-0.5 rounded-b-xl border px-2.5 text-left transition-colors',
-                    plan.featured ? '' : 'rounded-t-xl',
+                    'relative flex h-[4.5rem] flex-col justify-center gap-0.5 rounded-b-xl border pl-2.5 pr-2.5 text-left transition-colors',
+                    !plan.featured && 'rounded-t-xl',
                     isSelected
                       ? 'border-transparent bg-brand-sheen text-white'
-                      : 'border-slate-200 bg-white text-slate-900'
+                      : 'border-slate-200 bg-white text-slate-900 hover:border-brand-500'
                   )}
                 >
-                  <span className="truncate text-sm font-semibold">
-                    {plan.name}
+                  <span className={cn('text-sm font-semibold', !fourPlans && 'truncate')}>{plan.name}</span>
+                  <span className={cn('w-full truncate pr-4 text-[0.7rem]', isSelected ? 'text-white/80' : 'text-slate-500')}>
+                    {plan.short ?? (plan.monthly === null ? 'Custom' : `${dollars.format(plan.monthly)}/mo`)}
                   </span>
-                  <span
-                    className={cn(
-                      'truncate text-[0.7rem]',
-                      isSelected ? 'text-white/80' : 'text-slate-500'
-                    )}
-                  >
-                    {plan.short}
-                  </span>
-                  {isSelected ? (
-                    <span
-                      aria-hidden
-                      className="absolute bottom-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-brand-600"
-                    >
+                  {isSelected && (
+                    <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-brand-600">
                       <Check className="h-2.5 w-2.5" strokeWidth={4} />
                     </span>
-                  ) : null}
+                  )}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* the chosen plan's column, one fact per row */}
-        <dl className="mt-8">
-          <div className="flex items-baseline justify-between gap-6 border-b border-slate-200 pb-3">
+        {!annualBilling && (
+          <p className="mt-6 text-sm text-slate-600">{selectedPlan.tagline}</p>
+        )}
+        <dl className={annualBilling ? 'mt-8' : 'mt-4'}>
+          <div className="flex items-baseline justify-between gap-2 border-b border-slate-200 pb-3">
             <dt className="text-sm text-slate-500">
-              {annual ? 'Annual price' : 'Monthly price'}
+              {annual && selectedPlan.annual != null ? 'Billed annually' : 'Monthly price'}
             </dt>
-            <dd className="font-display text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
-              {selectedPlan.monthly === null ? (
-                'Custom'
-              ) : (
-                <>
-                  ${annual ? selectedPlan.annual : selectedPlan.monthly}
-                  <span className="text-sm font-medium text-slate-500">
-                    /mo
-                  </span>
-                </>
-              )}
+            <dd>
+              <PlanPrice price={planPrice(selectedPlan)} className="text-2xl" />
             </dd>
           </div>
-          {SPEC_ROWS.map((row) => {
-            const value = selectedPlan.specs[row.key];
-            const missing = value === NOT_INCLUDED;
-            return (
-              <div
-                key={row.key}
-                className="flex items-baseline justify-between gap-6 border-b border-slate-200 py-3"
-              >
-                <dt className="text-sm text-slate-500">{row.label}</dt>
-                <dd
-                  className={cn(
-                    'text-right text-sm font-semibold',
-                    missing ? 'text-slate-300' : 'text-slate-900'
-                  )}
-                >
-                  {value}
-                </dd>
-              </div>
-            );
-          })}
+          {selectedPlan.details && <PlanDetails details={selectedPlan.details} />}
         </dl>
-
-        <Button variant="brand" size="lg" className="mt-6 w-full" asChild>
-          <Link href="/demo">
-            {selectedPlan.cta}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Button>
-        <p className="mt-3 text-center text-xs text-slate-500">
-          {selectedPlan.note ??
-            (annual && selectedPlan.annual ? 'Billed annually' : '')}
-        </p>
+        {!annualBilling && <PlanFeatures features={selectedPlan.features} />}
+        <PlanAction plan={selectedPlan} selected />
+        {selectedPlan.note && <p className="mt-3 text-center text-xs text-slate-500">{selectedPlan.note}</p>}
       </div>
 
       <div
         role="radiogroup"
         aria-label="Choose a plan"
-        className="mx-auto mt-12 hidden max-w-5xl items-start gap-6 lg:grid lg:grid-cols-3"
+        className={cn(
+          'hidden items-start gap-3 lg:grid xl:gap-4',
+          hasFeaturedPlan ? 'mt-10' : 'mt-6',
+          fourPlans ? 'lg:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3'
+        )}
       >
-        {PLANS.map((plan, i) => {
-          const price = annual ? plan.annual : plan.monthly;
-          const isSelected = selected === plan.name;
+        {plans.map((plan, index) => {
+          const price = planPrice(plan);
+          const isSelected = plan.name === selected;
+          const note = [annual && plan.annual != null ? 'Billed annually' : null, plan.note]
+            .filter(Boolean)
+            .join(' · ');
           return (
             <motion.div
               key={plan.name}
-              ref={(el) => {
-                cardRefs.current[plan.name] = el;
-              }}
-              role="radio"
-              aria-checked={isSelected}
-              aria-label={`${plan.name} plan`}
-              tabIndex={isSelected ? 0 : -1}
-              onClick={() => setSelected(plan.name)}
-              onKeyDown={(e) => handleCardKeys(e, i)}
-              initial={{ opacity: 0, y: 24 }}
+              {...selectionProps(plan, index)}
+              ref={(element) => { cardRefs.current[plan.name] = element; }}
+              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.6,
-                ease: [0.16, 1, 0.3, 1],
-                delay: i * 0.08,
-              }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
               className={cn(
-                'relative flex cursor-pointer flex-col rounded-3xl border bg-white p-7 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2',
-                plan.featured ? 'lg:-mt-4 lg:mb-4' : '',
+                'relative flex min-w-0 cursor-pointer flex-col rounded-3xl border bg-white p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 xl:p-5',
+                plan.featured && 'lg:-mt-4 lg:mb-4',
                 isSelected
                   ? 'border-brand-500 shadow-glow ring-1 ring-brand-500'
                   : 'border-slate-200/80 shadow-card hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lifted'
               )}
             >
-              {/* selected tick, top-right */}
               <span
-                aria-hidden
+                aria-hidden="true"
                 className={cn(
-                  'absolute right-5 top-5 flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all',
+                  'absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all',
                   isSelected
                     ? 'border-brand-600 bg-brand-600 text-white'
                     : 'border-slate-200 bg-white text-transparent'
@@ -280,67 +306,30 @@ export function Pricing() {
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />
               </span>
 
-              {plan.featured ? (
-                <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white shadow-sm">
-                  <Sparkles className="h-3 w-3" />
+              {plan.featured && (
+                <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
                   Most popular
                 </span>
-              ) : null}
+              )}
 
-              <div className="pr-10">
-                <h3 className="font-display text-lg font-semibold tracking-tight text-slate-900">
-                  {plan.name}
-                </h3>
-                <p className="mt-1 text-sm text-slate-500">{plan.tagline}</p>
-              </div>
-
+              <h4 className="pr-7 font-display text-lg font-semibold tracking-tight text-slate-900">{plan.name}</h4>
+              <p className="mt-1 text-sm text-slate-500">{plan.tagline}</p>
               <div className="mt-6 flex items-baseline gap-1">
-                {price !== null ? (
-                  <>
-                    <span className="font-display text-4xl font-semibold tracking-tight text-slate-900 tabular-nums">
-                      ${price}
-                    </span>
-                    <span className="text-sm text-slate-500">/mo</span>
-                  </>
-                ) : (
-                  <span className="font-display text-4xl font-semibold tracking-tight text-slate-900">
-                    Custom
-                  </span>
-                )}
+                <PlanPrice price={price} className={fourPlans ? 'text-3xl' : 'text-4xl'} />
               </div>
-              <div className="mt-1 h-5 text-xs text-slate-400">
-                {plan.note ?? (annual && price ? 'billed annually' : '')}
-              </div>
-
-              <Button
-                variant={isSelected ? 'brand' : 'outline'}
-                className="mt-6 w-full"
-                asChild
-              >
-                {/* the card is the radio; the CTA must not re-trigger it */}
-                <Link href="/demo" onClick={(e) => e.stopPropagation()}>
-                  {plan.cta}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-
-              <ul className="mt-7 space-y-3">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-sm">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-                      <Check className="h-3 w-3" />
-                    </span>
-                    <span className="text-slate-600">{f}</span>
-                  </li>
-                ))}
-              </ul>
+              {annualBilling && <p className="mt-1 min-h-8 text-xs text-slate-600">{note}</p>}
+              <PlanAction plan={plan} selected={isSelected} />
+              <PlanFeatures features={plan.features} />
+              {!annualBilling && plan.details && (
+                <dl className="mt-4">
+                  <PlanDetails details={plan.details} />
+                </dl>
+              )}
             </motion.div>
           );
         })}
       </div>
-
-      {/* The trial/no-card/cancel line lived here; it now has its own
-          treatment in <Guarantees />, immediately below. */}
-    </Section>
+    </>
   );
 }

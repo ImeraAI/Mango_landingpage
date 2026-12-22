@@ -16,7 +16,7 @@ import type { Faq } from '@/content/faq';
  * read aloud. Radix keeps the roving focus and the aria wiring; we only own
  * the open value.
  */
-export function FaqList({ faqs }: { faqs: Faq[] }) {
+export function FaqList({ faqs }: { faqs: readonly Faq[] }) {
   const [open, setOpen] = React.useState('item-0');
 
   return (

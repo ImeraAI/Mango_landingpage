@@ -1,9 +1,10 @@
 'use client';
 
 import * as React from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Layers3 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/components/primitives/Logo';
 import { Button } from '@/components/ui/button';
@@ -11,11 +12,13 @@ import { Button } from '@/components/ui/button';
 const NAV = [
   { label: 'How it works', href: '/how-it-works' },
   { label: 'Platform', href: '/platform' },
+  { label: 'Solutions', href: '/solutions', icon: Layers3 },
   { label: 'Industries', href: '/industries' },
   { label: 'Pricing', href: '/pricing' },
 ];
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
 
@@ -40,19 +43,26 @@ export function Header() {
           <Logo priority />
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100/70 hover:text-slate-900"
+              aria-current={pathname === item.href ? 'page' : undefined}
+              className={cn(
+                'inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600',
+                item.icon
+                  ? 'bg-brand-50 text-brand-800 hover:bg-brand-100'
+                  : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'
+              )}
             >
+              {item.icon ? <item.icon className="h-4 w-4" aria-hidden="true" /> : null}
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Button variant="ghost" size="sm" asChild>
             <Link href="/signin">Sign in</Link>
           </Button>
@@ -68,7 +78,7 @@ export function Header() {
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger asChild>
             <button
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -89,14 +99,19 @@ export function Header() {
                   </button>
                 </Dialog.Close>
               </div>
-              <nav className="mt-4 flex flex-col">
+              <nav className="mt-4 flex flex-col" aria-label="Main navigation">
                 {NAV.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={pathname === item.href ? 'page' : undefined}
                     onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-3 text-base font-medium text-slate-700 hover:bg-slate-50"
+                    className={cn(
+                      'flex items-center gap-2 rounded-xl px-3 py-3 text-base font-medium',
+                      item.icon ? 'bg-brand-50 text-brand-800 hover:bg-brand-100' : 'text-slate-700 hover:bg-slate-50'
+                    )}
                   >
+                    {item.icon ? <item.icon className="h-4 w-4" aria-hidden="true" /> : null}
                     {item.label}
                   </Link>
                 ))}

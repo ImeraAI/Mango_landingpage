@@ -75,6 +75,9 @@ export function Guarantees() {
   return (
     <Section spacing="sm">
       <Reveal>
+        <h2 className="mb-3 text-center font-display text-2xl font-semibold text-slate-900">
+          AI Receptionist trial and setup
+        </h2>
         <p className="mx-auto max-w-2xl text-center text-base text-slate-600">
           No risk to try, nothing to sign, nothing to lose.{' '}
           <span className="font-semibold text-slate-900">

@@ -94,7 +94,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     label: 'Typical cost',
     emphasis: 'price',
     cells: [
-      { text: mangoCost, sub: 'Our published Starter price' },
+      { text: mangoCost, sub: 'Starter, billed monthly' },
       { text: '~$1–$2 / minute', sub: 'Plus a monthly minimum' },
       { text: '$0–$20 / mo', sub: 'The carrier line only' },
       { text: '~$45k–$60k / yr', sub: 'Fully loaded, one seat' },
@@ -176,4 +176,4 @@ export const COMPARISON_CAPTION =
  * our own price is an orientation range, and the page says so.
  */
 export const COMPARISON_FOOTNOTE =
-  'Cost figures for answering services, phone lines, and dispatcher salaries are typical U.S. market ranges given for orientation — not survey results. Get quotes for your own market before you decide. Mango’s figure is our published Starter price.';
+  'Cost figures for answering services, phone lines, and dispatcher salaries are typical U.S. market ranges. Get quotes for your own market before you decide. Mango’s figure uses month-to-month Starter pricing.';

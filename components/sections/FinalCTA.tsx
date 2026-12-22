@@ -12,7 +12,7 @@ const ASSURANCES = [
   'Live in a day',
 ];
 
-export function FinalCTA() {
+export function FinalCTA({ homepage = false }: { homepage?: boolean }) {
   return (
     <section id="demo" className="scroll-mt-24 px-4 pb-24 pt-8 sm:px-6">
       <motion.div
@@ -38,19 +38,20 @@ export function FinalCTA() {
           </div>
 
           <h2 className="mt-8 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            Ready to answer every call?
+            {homepage ? 'What would help your business most?' : 'Ready to answer every call?'}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-50/90">
-            Join hundreds of home service teams who never miss a call, never
-            lose a lead, and never work a front desk again. Set up in a day.
+            {homepage
+              ? 'Get help bringing in local inquiries, answering calls, or managing the jobs you already have. Start with the part your team needs most.'
+              : 'Join hundreds of home service teams who never miss a call, never lose a lead, and never work a front desk again. Set up in a day.'}
           </p>
 
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
             <Link
-              href="/demo"
+              href={homepage ? '/solutions' : '/demo'}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-[0.95rem] font-semibold text-brand-700 shadow-lg transition-all hover:bg-brand-50 active:scale-[0.98]"
             >
-              Start free trial
+              {homepage ? 'Explore Mango solutions' : 'Start free trial'}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
@@ -61,17 +62,19 @@ export function FinalCTA() {
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {ASSURANCES.map((a) => (
-              <span
-                key={a}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-50/90"
-              >
-                <Check className="h-4 w-4" />
-                {a}
-              </span>
-            ))}
-          </div>
+          {!homepage && (
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              {ASSURANCES.map((a) => (
+                <span
+                  key={a}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-50/90"
+                >
+                  <Check className="h-4 w-4" />
+                  {a}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </motion.div>
     </section>

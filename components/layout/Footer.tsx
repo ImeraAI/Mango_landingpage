@@ -36,6 +36,7 @@ const COLUMNS = [
   {
     title: 'Resources',
     links: [
+      { label: 'Solutions', href: '/solutions' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'ROI calculator', href: '/#roi' },
       { label: 'Integrations', href: '/integrations' },
