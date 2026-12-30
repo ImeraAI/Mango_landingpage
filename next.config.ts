@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
+const DASHBOARD_ORIGIN = 'https://app.mangoaiusa.com';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
@@ -25,11 +27,10 @@ const nextConfig: NextConfig = {
     ];
 
     if (process.env.DASHBOARD_SUBDOMAIN_ENABLED === 'true') {
-      redirects.push({
-        source: '/signin',
-        destination: 'https://app.mangoaiusa.com/',
-        permanent: false,
-      });
+      redirects.push(
+        { source: '/signin', destination: `${DASHBOARD_ORIGIN}/`, permanent: false },
+        { source: '/signup', destination: `${DASHBOARD_ORIGIN}/?mode=signup`, permanent: false },
+      );
     }
 
     return redirects;
