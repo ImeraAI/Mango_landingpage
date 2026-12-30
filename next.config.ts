@@ -18,11 +18,21 @@ const nextConfig: NextConfig = {
    * and delete this entry.
    */
   async redirects() {
-    return [
+    const redirects = [
       { source: '/privacy', destination: '/privacy-policy', permanent: true },
       { source: '/terms', destination: '/terms-of-service', permanent: true },
       { source: '/customers', destination: '/#testimonials', permanent: true },
     ];
+
+    if (process.env.DASHBOARD_SUBDOMAIN_ENABLED === 'true') {
+      redirects.push({
+        source: '/signin',
+        destination: 'https://app.mangoaiusa.com/',
+        permanent: false,
+      });
+    }
+
+    return redirects;
   },
 
   async rewrites() {
